@@ -1358,6 +1358,7 @@
           desc: "A simulation-based research project analyzing CPU scheduling algorithms (FCFS, SJF, SRTF, Round Robin, MLFQ, and Stride), evaluating performance across metrics like wait time, turnaround time, and fairness under varying workloads. Conducted comparative analysis on scheduler behavior under a 'quantum gap' condition, highlighting tradeoffs between efficiency and fairness.",
           github: "https://github.com/addisontdobbs/CPU-Scheduling-Project",
           demo: null,
+          paper: "https://docs.google.com/document/d/15DBGLKn6yGzAqzhyCGKMEGxPTPys2eeR/edit?usp=sharing&ouid=102897761206123347745&rtpof=true&sd=true",
         },
         {
           name: "Text Animation",
@@ -1428,6 +1429,11 @@
             '<a href="' +
             p.demo +
             '" target="_blank" rel="noopener" class="btn-ghost">Live Demo</a>';
+        if (p.paper)
+          links +=
+           '<a href="' +
+           p.paper +
+    '" target="_blank" rel="noopener" class="btn-ghost">Research Paper ↗</a>';
         document.getElementById("modal-links").innerHTML = links;
 
         backdrop.classList.add("open");
