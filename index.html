@@ -652,6 +652,29 @@
         align-items: center;
         justify-content: center;
       }
+      .modal-img-placeholder.has-image {
+        position: relative;
+        overflow: hidden;
+        background: #11121a;
+      }
+      .modal-project-image {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center top;
+        filter: brightness(0.72) saturate(0.82);
+        transform: scale(1.01);
+      }
+      .modal-img-placeholder.has-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(180deg, rgba(8, 8, 10, 0.08) 35%, var(--surface) 100%),
+          linear-gradient(90deg, rgba(8, 8, 10, 0.18), transparent 42%);
+        pointer-events: none;
+      }
       .modal-body {
         padding: 40px;
       }
@@ -907,6 +930,12 @@
       @media (max-width: 600px) {
         .projects-grid {
           grid-template-columns: 1fr;
+        }
+        .modal-img-placeholder {
+          height: 210px;
+        }
+        .modal-body {
+          padding: 28px 24px;
         }
       }
     </style>
@@ -1319,8 +1348,11 @@
           tags: ["Django", "PostgreSQL", "Leaflet.js", "Plotly"],
           color: "#c9f0a8",
           lightColor: "#2e6e10",
+          image: "assets/alaska-environmental-atlas.png",
+          imageAlt: "Alaska Environmental Research Atlas landing page",
           desc: "A full-stack research assistant project developed at the University of Alaska Anchorage. Designed and built a web-based application enabling earth scientists to collect field data through structured forms, store it in a PostgreSQL database, and visualize it through interactive Leaflet.js maps and Plotly charts. The app made spatial data exploration accessible to researchers and streamlined the data collection workflow.",
           github: "https://github.com/addisontdobbs",
+          showGithub: false,
           demo: null,
         },
         {
@@ -1328,6 +1360,7 @@
           tags: ["Python", "Pandas", "PostgreSQL", "Django"],
           color: "#ffe0a8",
           lightColor: "#8a5a00",
+          image: "assets/alaska-aviation-dashboard.png",
           desc: "A full-stack data analysis project exploring flight activity and performance across Alaska. Cleaned and processed a year of U.S. DOT flight records, narrowing them down to more than 64,000 flights connected to Alaska, then used SQL to organize the data and analyze routes, carriers, delays, and cancellations. Built a Django dashboard turning the results into interactive charts and reports for exploring airline activity, delay trends, and airport traffic.",
           github: "https://github.com/addisontdobbs/Alaska-Aviation-Data-Explorer",
           demo: null,
@@ -1337,6 +1370,8 @@
           tags: ["HTML", "CSS", "JavaScript", "UI/UX"],
           color: "#a8e6cf",
           lightColor: "#1a7a58",
+          image: "assets/portfolio-website.png",
+          imageAlt: "Addison Dobbs portfolio homepage",
           desc: "This very site was designed and built entirely from scratch as my custom personal portfolio. Features smooth scroll-triggered animations, a dark/light theme toggle with full CSS variable transitions, a custom dual-ring cursor, clickable project modals, and a reading progress bar. Focused on minimal, professional aesthetics with careful attention to typography and spacing. Templates on my Github!",
           github: "https://github.com/addisontdobbs/addisontdobbs.github.io/",
           demo: null,
@@ -1365,6 +1400,8 @@
           tags: ["JavaScript", "CSS", "Animation", "Creative Coding"],
           color: "#ffada0",
           lightColor: "#a62c1e",
+          image: "assets/text-animation.png",
+          imageAlt: "Glitch-style text animation canvas",
           desc: "An exploration of creative text animation techniques using vanilla JavaScript and CSS. The project experiments with keyframe sequences, staggered letter reveal effects, and motion to push what is possible with browser-native animation.",
           github: "https://github.com/addisontdobbs/Scramble-Text-Animation",
           demo: null,
@@ -1386,16 +1423,27 @@
         /* Button label text is dark on light pastel backgrounds, white on deep dark ones */
         const btnTextColor = isLight ? "#ffffff" : "#0a0a0a";
 
-        document.getElementById("modal-header").innerHTML =
-          '<div class="modal-img-placeholder" style="background:linear-gradient(135deg,' +
-          activeColor +
-          "18 0%,transparent 100%)" +
-          '">' +
-          "<span style=\"font-family:'Playfair Display',serif;font-size:72px;font-weight:700;color:" +
-          activeColor +
-          ';opacity:0.2">' +
-          p.name[0] +
-          "</span></div>";
+        if (p.image) {
+          document.getElementById("modal-header").innerHTML =
+            '<div class="modal-img-placeholder has-image">' +
+            '<img class="modal-project-image" src="' +
+            p.image +
+            '" alt="' +
+            (p.imageAlt || p.name + " project screenshot") +
+            '">' +
+            "</div>";
+        } else {
+          document.getElementById("modal-header").innerHTML =
+            '<div class="modal-img-placeholder" style="background:linear-gradient(135deg,' +
+            activeColor +
+            "18 0%,transparent 100%)" +
+            '">' +
+            "<span style=\"font-family:'Playfair Display',serif;font-size:72px;font-weight:700;color:" +
+            activeColor +
+            ';opacity:0.2">' +
+            p.name[0] +
+            "</span></div>";
+        }
 
         document.getElementById("modal-tags").innerHTML = p.tags
           .map(
@@ -1415,7 +1463,7 @@
         document.getElementById("modal-desc").textContent = p.desc;
 
         var links = "";
-        if (p.github)
+        if (p.github && p.showGithub !== false)
           links +=
             '<a href="' +
             p.github +
